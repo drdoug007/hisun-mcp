@@ -1,4 +1,4 @@
-# hisun-mcp
+hisun-mcp
 
 A Model Context Protocol (MCP) server for **HiSun Sector 250 EFI fault code and fuel trim diagnostics**, built with **Java 25**, **Spring Boot 4.2.1**, and **Spring AI 2.1.1** (`spring-ai-starter-mcp-server`).
 
@@ -51,22 +51,29 @@ Verify your environment:
 ```bash
 java -version
 mvn -version
+
+Verify your environment:
+
+```bash
+java -version
+mvn -version
 ```
 
 ---
 
 ## Building
-
-Compile, run tests, and package the runnable Spring Boot JAR:
+Set HISUN_MCP_HOME to your checkout directory, then compile, run tests, and package the runnable Spring Boot JAR:
 
 ```bash
+export HISUN_MCP_HOME=/path/to/hisun-mcp
+cd "$HISUN_MCP_HOME"
 mvn clean package
 ```
 
 This builds:
 
 ```text
-target/hisun-mcp-0.0.1-SNAPSHOT.jar
+$HISUN_MCP_HOME/target/hisun-mcp-0.0.1-SNAPSHOT.jar
 ```
 
 ---
@@ -80,7 +87,8 @@ On macOS with SDKMAN, prefer using the full path to `java` so GUI-launched MCP c
 ### Claude Code
 
 ```bash
-claude mcp add hisun-mcp -- $HOME/.sdkman/candidates/java/current/bin/java -jar $HISUN_MCP_HOME/target/hisun-mcp-0.0.1-SNAPSHOT.jar
+export HISUN_MCP_HOME=/path/to/hisun-mcp
+claude mcp add hisun-mcp -- "$HOME/.sdkman/candidates/java/current/bin/java" -jar "$HISUN_MCP_HOME/target/hisun-mcp-0.0.1-SNAPSHOT.jar"
 ```
 
 ### Generic MCP JSON Config (`mcpServers`)
@@ -98,6 +106,7 @@ claude mcp add hisun-mcp -- $HOME/.sdkman/candidates/java/current/bin/java -jar 
   }
 }
 ```
+(Note: Some GUI-launched MCP clients do not expand $HOME or $HISUN_MCP_HOME inside mcp.json; substitute literal paths if your client requires them.)
 
 *(Replace the `java` binary path and JAR path if running on a different machine.)*
 
@@ -113,8 +122,7 @@ claude mcp add hisun-mcp -- $HOME/.sdkman/candidates/java/current/bin/java -jar 
 ---
 
 ## Sample Data
-
-Reference data files for HiSun Sector 250 EFI diagnostics live under `sample-data/`. Inspect those files to verify schemas, fault codes, and fuel trim units before modifying parsers or adding tools.
+Reference data files for HiSun Sector 250 EFI diagnostics live under $HISUN_MCP_HOME/sample-data/. Inspect those files to verify schemas, fault codes, and fuel trim units before modifying parsers or adding tools.
 
 ---
 
@@ -128,5 +136,4 @@ Reference data files for HiSun Sector 250 EFI diagnostics live under `sample-dat
 ---
 
 ## License
-
-No license is currently specified in this repository. Add a `LICENSE` file if you plan to distribute or accept external contributions.
+MIT
