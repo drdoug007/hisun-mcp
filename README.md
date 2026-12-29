@@ -52,13 +52,6 @@ Verify your environment:
 java -version
 mvn -version
 
-Verify your environment:
-
-```bash
-java -version
-mvn -version
-```
-
 ---
 
 ## Building
